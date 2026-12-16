@@ -439,7 +439,7 @@
     var $ = function (id) { return document.getElementById(id); };
     var reduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
 
-    var TT = 24000, H0 = 235, H1 = 1060, BAGOFF = 290, STILL = 0.4;
+    var TT = 48000, H0 = 235, H1 = 1060, BAGOFF = 290, STILL = 0.4;
     var clamp = function (x) { return Math.min(1, Math.max(0, x)); };
     var ss = function (x) { return x * x * (3 - 2 * x); };
     var el = {
@@ -554,7 +554,7 @@
       el.scene.setAttribute("opacity", op.toFixed(3));
       var hxs = hx.toFixed(2), wa = (hx / 9 * 57.2958).toFixed(1);
       el.head.setAttribute("transform", "translate(" + hxs + " 0)");
-      el.w1.setAttribute("transform", "rotate(" + wa + ")"); el.w2.setAttribute("transform", "rotate(" + wa + ")");
+      if (el.w1) el.w1.setAttribute("transform", "rotate(" + wa + ")"); if (el.w2) el.w2.setAttribute("transform", "rotate(" + wa + ")");
       el.heat.setAttribute("transform", "translate(" + hxs + " 0)");
       el.tagr.setAttribute("transform", "translate(" + hxs + " 0)"); el.tagl.setAttribute("transform", "translate(" + hxs + " 0)");
       var tg = tagOpacity(hx);
@@ -599,8 +599,8 @@
       if (running()) kick();
     }
     function still() { if (!raf) { first = true; render(et, 33); } }   // one draw after a change while paused
-    // Jump to the middle of a stage. Playing or paused is left as the visitor had it.
-    function seek(k) { pinned = 0; et = stageTime(k); first = true; setFocus(k); sync(); if (!running()) still(); }
+    // Jump to the middle of a stage and hold there (directors, 4 Dec 2026): choosing a stage pauses; Play resumes from it.
+    function seek(k) { pinned = 0; et = stageTime(k); first = true; setFocus(k); playing = false; sync(); still(); }
 
     Array.prototype.forEach.call(pills, function (b) { b.addEventListener("click", function () { seek(+b.getAttribute("data-n")); }); });
     Array.prototype.forEach.call(items, function (li, i) { li.addEventListener("click", function () { seek(i + 1); }); });

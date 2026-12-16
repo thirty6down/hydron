@@ -2017,3 +2017,12 @@ details.fold>ul{margin:4px 0 22px!important}
 .cgrid{margin-bottom:36px}
 .climits{margin:0 0 14px;padding-left:1.2em;max-width:70ch;color:var(--ink);line-height:1.55}
 .climits li{margin:0 0 6px}
+
+/* Photo-led tiles (16 Dec 2026): real job photographs replace the icon circles on the home sector tiles. */
+.tile .tileimg{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--soft)}
+body.page-home .tile .tileimg{margin:-30px -26px 6px;width:calc(100% + 52px);max-width:none;border-radius:var(--hr) var(--hr) 0 0}
+body.page-home .tile{overflow:hidden}
+/* Home "three ways" cards: no icon discs. */
+body.page-home .offer .ico{display:none}
+.workbody{max-width:70ch;margin-bottom:26px}
+.workbody p{margin:0 0 1em}
