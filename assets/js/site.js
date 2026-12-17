@@ -660,7 +660,7 @@
         if (c === "thin") more.push("On thin paint over open steel, blasting can keep pace on speed. The case for RPR there is the grit, the containment and the exposure.");
         var h = v("hazard");
         if (h === "lead") more.push("Lead: the Eiffel Tower job measured operator samples well below 10% of the occupational exposure limit, and the occupational-health authority authorised the method. The coating and its waste stay hazardous.");
-        if (h === "chromate") more.push("Chromate: RPR has been used on a UK steel structure. Send us the coating and we will say what we can stand behind.");
+        if (h === "chromate") more.push("Chromate: RPR has been used on a UK steel structure. Tell us about the coating and we will say what we can stand behind.");
         if (h === "pcb") more.push("PCB: RPR stripped a coating containing some levels of PCB and lead on the Kanmon Bridge in Japan, where sand and UHP were banned.");
         if (h === "asbestos") more.push("If you suspect asbestos, tell us before you sample. Do not take samples without the right controls in place.");
         if (h === "unsure") more.push("If the coating is old, tell us its age and system. If you suspect lead, chromate, PCB or asbestos, say so before anyone samples it.");
